@@ -73,13 +73,33 @@ h2{margin:0 0 var(--title-gap);font-size:clamp(28px,calc(22px + 1.8vw),46px);fon
 #mg{grid-template-columns:repeat(2,minmax(0,1fr))}
 .c{display:block;border-radius:var(--card)}
 .pic{display:block;position:relative;border-radius:var(--card);overflow:hidden;background:#1a1a1c;aspect-ratio:3/5}
-#mg .pic{aspect-ratio:16/9}
+.wide .pic{aspect-ratio:16/9}
 .pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .pic u{position:absolute;inset-block-end:10px;inset-inline-start:10px;width:40px;height:40px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
 .pic u::after{content:"";border:solid transparent;border-width:7px 0 7px 12px;border-left-color:var(--dark);margin-left:3px}
 .c b{display:block;margin-top:12px;font-weight:600;line-height:1.5;text-wrap:pretty}
 .c small{display:block;margin-top:2px;font-size:14px;line-height:1.6;color:var(--soft)}
 @media(hover:hover){.c:hover img{transform:scale(1.03)}}
+
+.clips i{cursor:pointer}
+.head{pointer-events:none}
+
+/* مشغّل الفيديو */
+dialog{border:0;padding:0;margin:auto;background:none;color:var(--ink);width:min(1100px,100vw - 32px,(100dvh - 170px)*16/9);max-width:none;max-height:none;overflow:visible}
+dialog.tall{width:min(400px,100vw - 32px)}
+dialog::backdrop{background:rgb(8 8 9/.93)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:12px}
+.bar b{font-weight:600;line-height:1.5}
+.bar button{flex:none;min-height:var(--tap);padding-inline:18px;border:1px solid var(--edge);border-radius:var(--pill);background:none;color:var(--ink);font:600 15px Alexandria,sans-serif;cursor:pointer}
+.bar button:hover{border-color:var(--ink)}
+.frame{aspect-ratio:16/9;background:#000;border-radius:var(--card);overflow:hidden}
+.tall .frame{aspect-ratio:auto;height:min(680px,100dvh - 160px)}
+dialog.file.tall{width:min(420px,100vw - 32px,(100dvh - 110px)*9/16)}
+.file.tall .frame{aspect-ratio:9/16;height:auto}
+.file a{display:none}
+.frame iframe,.frame video{display:block;width:100%;height:100%;border:0}
+dialog a{display:inline-flex;align-items:center;min-height:var(--tap);font-size:15px;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+dialog a:hover{color:var(--ink)}
 
 /* التواصل */
 .end{margin-top:var(--section);background:var(--accent);color:var(--dark)}
@@ -152,6 +172,7 @@ footer a:hover{color:var(--ink)}
 </div></div>
 </main>
 <footer><div class="w"><a href="https://www.instagram.com/mostafa_hosam9/" target="_blank" rel="noopener"><span class="ar">إنستجرام</span><span class="en">Instagram</span></a></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="bar"><b id="dt"></b><button id="dx" type="button"><span class="ar">إغلاق</span><span class="en">Close</span></button></div><div class="frame" id="df"></div><a id="da" target="_blank" rel="noopener"></a></dialog>
 <script>
 {
 // رقم الواتساب: اكتبه هنا بالصيغة الدولية وبالأرقام بس. طول ما هو فاضي الزرار بيظهر كمكان محجوز.
@@ -175,10 +196,35 @@ const motion = [
  ['sharif',vm('873189600'),'شركة الشريف لشباك الملاعب','Al Sharif Company, sports field netting',role],
  ['elite',vm('905188816'),'مدرسة إيليت الخاصة','Elite Private School',role]
 ];
+// لما يبقى عندك ملف الفيديو الأصلي: ضيفه هنا، مثلًا {finland:'video/finland.mp4'} وهيشتغل بدل Instagram أو Vimeo
+const files = {beforeafter:'video/beforeafter.mp4'};
+const all = new Map([...reels, ...motion].map(r => [r[0], r])), wide = new Set(motion.map(r => r[0]));
 const $ = i => document.getElementById(i), two = (a,b) => `<span class="ar">${a}</span><span class="en">${b}</span>`;
-const card = w => ([p,h,a,e,d]) => `<a class="c" href="${h}" target="_blank" rel="noopener"><span class="pic"><img src="img/${p}.webp" alt="" loading="lazy" decoding="async" width="${w[0]}" height="${w[1]}"><u></u></span><b>${two(a,e)}</b><small>${two(...d)}</small></a>`;
-$('rg').innerHTML = reels.map(card([600,1000])).join('');
-$('mg').innerHTML = motion.map(card([1120,630])).join('');
+const card = ([p,h,a,e,d]) => { const w = wide.has(p) ? [1120,630] : [600,1000]; return `<a class="c${wide.has(p) ? ' wide' : ''}" data-p="${p}" href="${files[p] || h}" target="_blank" rel="noopener"><span class="pic"><img src="img/${p}.webp" alt="" loading="lazy" decoding="async" width="${w[0]}" height="${w[1]}"><u></u></span><b>${two(a,e)}</b><small>${two(...d)}</small></a>`; };
+$('rg').innerHTML = reels.map(card).join('');
+$('mg').innerHTML = motion.map(card).join('');
+
+// تشغيل الفيديو جوه الموقع
+const dlg = $('dlg');
+const play = p => {
+  const [, h, a, e] = all.get(p), v = h.includes('vimeo'), site = v ? 'Vimeo' : 'Instagram';
+  dlg.classList.toggle('file', !!files[p]);
+  dlg.classList.toggle('tall', !(v || (files[p] && wide.has(p))));
+  $('dt').innerHTML = two(a, e);
+  $('da').href = h; $('da').innerHTML = two('الفيديو ماشتغلش؟ افتحه على ' + site, 'Not playing? Open it on ' + site);
+  const m = document.createElement(files[p] ? 'video' : 'iframe');
+  if (files[p]) { m.controls = m.autoplay = m.playsInline = true; m.poster = `img/v-${p}.webp`; m.onerror = () => dlg.classList.remove('file'); m.src = files[p]; }
+  else { m.title = document.body.dataset.l === 'ar' ? a : e; m.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture'; m.referrerPolicy = 'strict-origin-when-cross-origin'; m.src = v ? `https://player.vimeo.com/video/${h.split('/').pop()}?autoplay=1&title=0&byline=0&portrait=0` : h.replace('/mostafa_hosam9', '') + 'embed/'; }
+  $('df').replaceChildren(m); dlg.showModal();
+};
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-p]');
+  if (!t || ev.ctrlKey || ev.metaKey || ev.shiftKey || !dlg.showModal) return;
+  ev.preventDefault(); play(t.dataset.p);
+});
+$('dx').onclick = () => dlg.close();
+dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+dlg.addEventListener('close', () => { if (!dlg.open) $('df').replaceChildren(); });
 
 const icon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
 for (const b of document.querySelectorAll('.wa')) {
@@ -189,16 +235,18 @@ for (const b of document.querySelectorAll('.wa')) {
 // لوجو إنستجرام على زرار الريلز ولينك آخر الصفحة
 for (const a of document.querySelectorAll('.more,footer a')) a.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>');
 
-const setLang = l => { document.body.dataset.l = l; document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'; try { localStorage.setItem('lang', l) } catch {} };
-let saved = 'ar'; try { saved = localStorage.getItem('lang') || 'ar' } catch {}
-setLang(location.hash === '#en' ? 'en' : location.hash === '#ar' ? 'ar' : saved === 'en' ? 'en' : 'ar');
-$('lang').onclick = () => setLang(document.body.dataset.l === 'ar' ? 'en' : 'ar');
+// اللغة: اختيار الزائر الأول، وبعده لغة المتصفح
+const setLang = l => { document.body.dataset.l = l; document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'; };
+let saved = null; try { saved = localStorage.getItem('lang-choice') } catch {}
+const auto = (navigator.language || 'ar').toLowerCase().startsWith('ar') ? 'ar' : 'en';
+setLang(location.hash === '#en' ? 'en' : location.hash === '#ar' ? 'ar' : saved === 'en' || saved === 'ar' ? saved : auto);
+$('lang').onclick = () => { const l = document.body.dataset.l === 'ar' ? 'en' : 'ar'; setLang(l); try { localStorage.setItem('lang-choice', l) } catch {} };
 
 // التخصص المتغيّر تحت الاسم
 if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { let n = 0; setInterval(() => { n++; for (const r of document.querySelectorAll('.rot')) [...r.children].forEach((b, i, a) => b.classList.toggle('on', i === n % a.length)); }, 2400); }
 
 // شريط المونتاج: المؤشر بيعدي على اللقطات واللقطة اللي تحته بتنوّر
-$('clips').innerHTML = [...reels.slice(0,3), reels[4], reels[7], reels[3], reels[5], reels[6]].map(r => `<i style="background-image:url(img/s-${r[0]}.webp)"></i>`).join('');
+$('clips').innerHTML = [...reels.slice(0,3), reels[4], reels[7], reels[3], reels[5], reels[6]].map(r => `<i data-p="${r[0]}" style="background-image:url(img/s-${r[0]}.webp)"></i>`).join('');
 const tl = $('tl'), head = $('head'), clips = [...$('clips').children], still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let seen = true, x = 0, last = 0, cur = -1;
 const put = () => {
