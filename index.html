@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Mostafa Hosam</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="مصطفى حسام، مونتير وموشن ديزاينر. إعلانات، ريلز، وموشن جرافيك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<style>
+/* لتغيير اللون المميز: غيّر --accent بس */
+:root{
+  --accent:#ff6b1a;--bg:#0d0d0e;--line:#2a2a2c;--edge:#55524e;--ink:#f5f3f0;--soft:#b3afa9;--dark:#140700;
+  /* المقاسات الموحّدة: كل الأقسام والأزرار بتقرا من هنا */
+  --page:1200px;--gutter:clamp(18px,5vw,64px);--section:clamp(56px,7vw,96px);--title-gap:clamp(20px,2.4vw,32px);
+  --btn-h:52px;--btn-pad:24px;--tap:44px;--pill:99px;--card:12px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:400 16px/1.75 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+[data-l=ar] .en,[data-l=en] .ar{display:none}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.w{padding-inline:max(var(--gutter),(100% - var(--page))/2)}
+
+/* القائمة */
+header{--nav-pad:clamp(6px,calc(6px + (100vw - 320px)*.2),14px)}
+header .w{display:flex;align-items:center;padding-block:16px}
+header a,header button{min-height:var(--tap);min-width:var(--tap);display:inline-flex;align-items:center;justify-content:center;font-size:15px;white-space:nowrap;color:var(--soft)}
+header a{padding-inline:var(--nav-pad)}
+header a:first-child{margin-inline-start:calc(-1*var(--nav-pad))}
+header a:hover,header button:hover{color:var(--ink)}
+header button{margin-inline-start:auto;font:600 15px Alexandria,sans-serif;background:none;border:1px solid var(--edge);border-radius:var(--pill);padding-inline:clamp(12px,2vw,18px);color:var(--ink);cursor:pointer}
+header button:hover{border-color:var(--ink)}
+
+/* أول الصفحة */
+.hero{padding-block:clamp(32px,4.5vw,64px) clamp(40px,4.5vw,64px)}
+h1{margin:0;font-weight:800;font-size:clamp(56px,calc(40px + 6vw),120px);line-height:1.2;letter-spacing:0}
+[data-l=en] h1{letter-spacing:-.03em;line-height:1.05}
+h1 em{display:block;width:fit-content;font-style:normal;padding-block:.06em .4em;margin-block:-.06em -.34em;padding-inline-end:.06em;background:linear-gradient(to left,#ffb27a,var(--accent) 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-l=en] h1 em{background-image:linear-gradient(to right,#ffb27a,var(--accent) 75%)}
+.hero p{margin:0 0 28px;max-width:38em;font-size:clamp(16px,calc(15px + .25vw),18px);color:var(--soft);text-wrap:pretty}
+.hero .role{margin:20px 0 4px;font-size:clamp(19px,calc(17px + .5vw),24px);line-height:1.5;font-weight:600;color:var(--ink)}
+.hero .spec{margin:0 0 12px;font-size:clamp(17px,calc(16px + .35vw),20px)}
+.rot{display:inline-grid;vertical-align:bottom}
+.rot b{grid-area:1/1;font-weight:600;color:var(--accent);white-space:nowrap;visibility:hidden;opacity:0;transform:translateY(.35em)}
+.rot b.on{visibility:visible;opacity:1;transform:none;transition:opacity .35s,transform .35s}
+
+/* الأزرار: مقاس واحد في الموقع كله */
+.act{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--btn-h);padding:8px var(--btn-pad);border:1px solid transparent;border-radius:var(--pill);font-size:16px;font-weight:600;line-height:1.4;text-align:center;background:var(--accent);color:var(--dark)}
+.btn:hover{background:#ff8440}
+.btn.line{background:none;color:var(--ink);border-color:var(--edge)}
+.btn.line:hover{border-color:var(--ink)}
+.btn svg,footer svg{width:22px;height:22px;flex:none}
+.btn.off{cursor:default;background:none;border:2px dashed currentColor;color:var(--accent)}
+.more{margin-top:var(--title-gap)}
+
+/* شريط المونتاج */
+.tl{direction:ltr;position:relative;border-block:1px solid var(--line);padding-block:26px 14px;overflow:hidden;background:repeating-linear-gradient(90deg,#45433f 0 1px,transparent 1px 20px) 0 0/100% 8px no-repeat,#111113}
+.clips{display:flex;gap:4px;height:clamp(160px,24vw,330px)}
+.clips i{flex:1 1 0;border-radius:6px;background:center 22%/cover;opacity:.38;transition:opacity .35s}
+.clips i.on{opacity:1}
+.head{position:absolute;inset-block:0;left:0;width:2px;background:var(--accent);transform:translateX(38vw)}
+.head::before{content:"";position:absolute;top:0;left:-8px;width:18px;height:18px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 55%,50% 100%,0 55%)}
+
+/* الأعمال */
+section{padding-top:var(--section)}
+h2{margin:0 0 var(--title-gap);font-size:clamp(28px,calc(22px + 1.8vw),46px);font-weight:800;line-height:1.25;text-wrap:balance}
+.g{display:grid;gap:clamp(24px,2.6vw,36px) clamp(12px,1.8vw,24px)}
+#rg{grid-template-columns:repeat(4,minmax(0,1fr))}
+#mg{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c{display:block;border-radius:var(--card)}
+.pic{display:block;position:relative;border-radius:var(--card);overflow:hidden;background:#1a1a1c;aspect-ratio:3/5}
+#mg .pic{aspect-ratio:16/9}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.pic u{position:absolute;inset-block-end:10px;inset-inline-start:10px;width:40px;height:40px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.pic u::after{content:"";border:solid transparent;border-width:7px 0 7px 12px;border-left-color:var(--dark);margin-left:3px}
+.c b{display:block;margin-top:12px;font-weight:600;line-height:1.5;text-wrap:pretty}
+.c small{display:block;margin-top:2px;font-size:14px;line-height:1.6;color:var(--soft)}
+@media(hover:hover){.c:hover img{transform:scale(1.03)}}
+
+/* التواصل */
+.end{margin-top:var(--section);background:var(--accent);color:var(--dark)}
+.end .w{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px 48px;padding-block:clamp(48px,6vw,80px)}
+.end h2{margin:0}
+.end p{margin:8px 0 0;max-width:36em;text-wrap:pretty}
+.end .btn{background:var(--dark);color:#fff}
+.end .btn:hover{background:#2b1205}
+.end .btn.off{color:var(--dark);background:none}
+.end :focus-visible{outline-color:var(--dark)}
+
+footer .w{padding-block:16px;font-size:15px;color:var(--soft)}
+footer a{min-height:var(--tap);display:inline-flex;align-items:center;gap:8px;text-decoration:underline;text-underline-offset:4px}
+footer a:hover{color:var(--ink)}
+
+/* تابلت */
+@media(max-width:900px){
+  .end .w{grid-template-columns:minmax(0,1fr);justify-items:start}
+  .clips i:nth-child(n+8){display:none}
+}
+/* موبايل: كل الأزرار بعرض الشاشة */
+@media(max-width:680px){
+  :root{--btn-pad:16px}
+  #rg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #mg{grid-template-columns:minmax(0,1fr)}
+  .clips i:nth-child(n+6){display:none}
+  .act{flex-direction:column}
+  .btn{display:flex;width:100%;gap:8px}
+  .end .w{justify-items:stretch}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body data-l="ar">
+<header><div class="w">
+  <a href="#reels"><span class="ar">ريلز</span><span class="en">Reels</span></a>
+  <a href="#motion"><span class="ar">موشن</span><span class="en">Motion</span></a>
+  <a href="#contact"><span class="ar">تواصل معي</span><span class="en">Contact</span></a>
+  <button id="lang" type="button"><span class="ar" lang="en">English</span><span class="en" lang="ar">عربي</span></button>
+</div></header>
+<main>
+<div class="w hero">
+  <h1><span class="ar">مصطفى <em>حسام.</em></span><span class="en">Mostafa <em>Hosam.</em></span></h1>
+  <p class="role"><span class="ar">مونتير · موشن ديزاينر</span><span class="en">Video editor · Motion designer</span></p>
+  <p class="spec"><span class="ar">متخصص في <span class="rot"><b class="on">الإعلانات</b><b>الريلز</b><b>الموشن جرافيك</b></span></span><span class="en">I specialise in <span class="rot"><b class="on">ads</b><b>reels</b><b>motion graphics</b></span></span></p>
+  <p class="ar">أكتر من 3 سنين بحوّل اللقطات الخام لفيديوهات جاهزة للنشر.</p>
+  <p class="en">3+ years turning raw footage into videos that are ready to post.</p>
+  <div class="act">
+    <a class="btn wa"></a>
+    <a class="btn line" href="#reels"><span class="ar">شاهد أعمالي</span><span class="en">See the work</span></a>
+  </div>
+</div>
+<div class="tl" id="tl" aria-hidden="true"><div class="clips" id="clips"></div><div class="head" id="head"></div></div>
+<section id="reels"><div class="w">
+  <h2><span class="ar">ريلز</span><span class="en">Reels</span></h2>
+  <div class="g" id="rg"></div>
+  <a class="btn line more" href="https://www.instagram.com/mostafa_hosam9/" target="_blank" rel="noopener"><span class="ar">باقي الريلز على إنستجرام</span><span class="en">More reels on Instagram</span></a>
+</div></section>
+<section id="motion"><div class="w">
+  <h2><span class="ar">موشن جرافيك</span><span class="en">Motion graphics</span></h2>
+  <div class="g" id="mg"></div>
+</div></section>
+<div class="end" id="contact"><div class="w">
+  <div>
+    <h2><span class="ar">عندك فيديو محتاج مونتاج؟</span><span class="en">Have a video that needs editing?</span></h2>
+    <p class="ar">ابعتلي نوع الفيديو ومدته وميعاد التسليم على واتساب.</p>
+    <p class="en">Message me the type of video, its length and your deadline on WhatsApp.</p>
+  </div>
+  <div><a class="btn wa"></a></div>
+</div></div>
+</main>
+<footer><div class="w"><a href="https://www.instagram.com/mostafa_hosam9/" target="_blank" rel="noopener"><span class="ar">إنستجرام</span><span class="en">Instagram</span></a></div></footer>
+<script>
+{
+// رقم الواتساب: اكتبه هنا بالصيغة الدولية وبالأرقام بس. طول ما هو فاضي الزرار بيظهر كمكان محجوز.
+const WHATSAPP = '201008925465';
+const ig = c => `https://www.instagram.com/mostafa_hosam9/reel/${c}/`, vm = n => `https://vimeo.com/${n}`;
+const carrots = ['إنتاج Carrots Media','Produced by Carrots Media'], role = ['رسم وستوري بورد وتحريك','Illustration, storyboard and animation'];
+// [الصورة، اللينك، العنوان عربي، العنوان إنجليزي، سطر التفاصيل]
+const reels = [
+ ['finland',ig('DYShmREuOLk'),'تمويل الشركات الناشئة في فنلندا','Startup funding in Finland',carrots],
+ ['hossam',ig('DX7Z2UEOpn0'),'ريل لحسام الإمام','Reel for Hossam El Emam',carrots],
+ ['needs',ig('DYzcTXzuVn1'),'إمتى تعرف إن إنت محتاج؟','When do you know you need it?',carrots],
+ ['zeperfume',ig('DdrRuwbOqvM'),'إعلان عطور ZePerfume','ZePerfume perfume ad',['قبل وبعد المونتاج','Before and after editing']],
+ ['content',ig('DYDUO_hujvf'),'بتفكر تعمل محتوى؟','Thinking of making content?',carrots],
+ ['dental',ig('DXsJRU9DphW'),'تنظيف الجير عند دكتور الأسنان','Dental scaling, explained',carrots],
+ ['beforeafter',ig('DXSINTWjl49'),'قبل وبعد المونتاج','Before and after editing',carrots],
+ ['pricing',ig('DYICExtosMe'),'4 أسئلة بتحدد سعر المونتاج','4 questions that set an editing price',['من محتوايا على إنستجرام','From my own Instagram']]
+];
+const motion = [
+ ['bringus',vm('1009231911'),'تطبيق Bring US','Bring US app',role],
+ ['pigeon',ig('DgYBg41u6Pc'),'اللجنة السعودية لسباق الحمام الزاجل','Saudi racing pigeon committee',['موشن جرافيك','Motion graphics']],
+ ['sharif',vm('873189600'),'شركة الشريف لشباك الملاعب','Al Sharif Company, sports field netting',role],
+ ['elite',vm('905188816'),'مدرسة إيليت الخاصة','Elite Private School',role]
+];
+const $ = i => document.getElementById(i), two = (a,b) => `<span class="ar">${a}</span><span class="en">${b}</span>`;
+const card = w => ([p,h,a,e,d]) => `<a class="c" href="${h}" target="_blank" rel="noopener"><span class="pic"><img src="img/${p}.webp" alt="" loading="lazy" decoding="async" width="${w[0]}" height="${w[1]}"><u></u></span><b>${two(a,e)}</b><small>${two(...d)}</small></a>`;
+$('rg').innerHTML = reels.map(card([600,1000])).join('');
+$('mg').innerHTML = motion.map(card([1120,630])).join('');
+
+const icon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+for (const b of document.querySelectorAll('.wa')) {
+  if (WHATSAPP) { b.href = 'https://wa.me/' + WHATSAPP; b.target = '_blank'; b.rel = 'noopener'; b.innerHTML = icon + two('تواصل معي على واتساب','Message me on WhatsApp'); }
+  else { b.classList.add('off'); b.innerHTML = icon + two('واتساب: الرقم لسه هيتحط هنا','WhatsApp: number to be added'); }
+}
+
+// لوجو إنستجرام على زرار الريلز ولينك آخر الصفحة
+for (const a of document.querySelectorAll('.more,footer a')) a.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>');
+
+const setLang = l => { document.body.dataset.l = l; document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'; try { localStorage.setItem('lang', l) } catch {} };
+let saved = 'ar'; try { saved = localStorage.getItem('lang') || 'ar' } catch {}
+setLang(location.hash === '#en' ? 'en' : location.hash === '#ar' ? 'ar' : saved === 'en' ? 'en' : 'ar');
+$('lang').onclick = () => setLang(document.body.dataset.l === 'ar' ? 'en' : 'ar');
+
+// التخصص المتغيّر تحت الاسم
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { let n = 0; setInterval(() => { n++; for (const r of document.querySelectorAll('.rot')) [...r.children].forEach((b, i, a) => b.classList.toggle('on', i === n % a.length)); }, 2400); }
+
+// شريط المونتاج: المؤشر بيعدي على اللقطات واللقطة اللي تحته بتنوّر
+$('clips').innerHTML = [...reels.slice(0,3), reels[4], reels[7], reels[3], reels[5], reels[6]].map(r => `<i style="background-image:url(img/s-${r[0]}.webp)"></i>`).join('');
+const tl = $('tl'), head = $('head'), clips = [...$('clips').children], still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let seen = true, x = 0, last = 0, cur = -1;
+const put = () => {
+  const n = clips.filter(c => c.offsetWidth).length, k = Math.min(n - 1, Math.floor(x * n));
+  head.style.transform = `translateX(${x * tl.clientWidth}px)`;
+  if (k !== cur) { cur = k; clips.forEach((c, i) => c.classList.toggle('on', i === k)); }
+};
+const tick = t => { if (!seen) { last = 0; return; } if (last) x = (x + (t - last) / 16000) % 1; last = t; put(); requestAnimationFrame(tick); };
+if (still) { x = .31; put(); }
+else { x = .06; put(); const io = new IntersectionObserver(e => { const v = e[0].isIntersecting; if (v && !seen) { seen = true; requestAnimationFrame(tick); } seen = v; }); io.observe(tl); requestAnimationFrame(tick); }
+}
+</script>
+</body>
+</html>
